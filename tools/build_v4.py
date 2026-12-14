@@ -18,6 +18,9 @@ BASE = "/4"
 HERO_SLIDES = [("mccafe-rooster", "01.jpg", "62% 50%"), ("mcdonalds-thank-goodness", "01.jpg", "50% 50%"),
                ("dont-play-and-drive", "01.jpg", "55% 50%"), ("dreams", "01.jpg", "60% 40%"),
                ("colonels-quest", "01.jpg", "48% 30%")]
+# the 1-5 picker on the home hero (temporary, so Gonzalo can choose a layout for the name)
+NAME_LAYOUTS = [(1, "Stacked, AUSEJO under the A"), (2, "Stacked, AUSEJO on the right"), (3, "Side by side"),
+                (4, "Stacked, flush left"), (5, "Split, top and bottom corners")]
 HERO_IMG = f"/assets/work/{HERO_SLIDES[0][0]}/{HERO_SLIDES[0][1]}"
 
 # (slug, image file) for "Selected work", laid out big-left + small-right, then one centred
@@ -71,6 +74,7 @@ def head(title, desc, image, path, cls=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap">
 <link rel="preload" href="/assets/fonts/SchibstedGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/v4/site.css">
+{"<script>(function(){var m=location.search.match(/[?&]name=([1-5])/),n=m?m[1]:null;try{if(n)localStorage.setItem('v4-name',n);else n=localStorage.getItem('v4-name')}catch(e){}document.documentElement.classList.add('nl-'+(n||'1'))})()</script>" if "is-home" in cls else ""}
 </head>
 <body>
 <header class="nav">
@@ -159,6 +163,7 @@ def home():
       <p>Campaigns, key visuals and retouching for brands that want to be looked at twice.</p>
       <a class="now mono" href="{BASE}/work/{HERO_SLIDES[0][0]}/" data-now><span data-now-n>01 / {len(HERO_SLIDES):02d}</span><span data-now-t>{e(B.BY[HERO_SLIDES[0][0]]['title'])}</span><i><b></b></i></a>
     </div>
+    <div class="nl-pick" role="group" aria-label="Name layout"><span class="mono">Name layout</span>{"".join(f'<button type="button" data-nl="{k}" title="{t}">{k}</button>' for k, t in NAME_LAYOUTS)}</div>
     <h1 class="hero-name name" aria-label="{NAME}"><span class="l1"><span>Gonzalo</span></span><span class="l2"><span>Ausejo</span></span></h1>
   </section>
 
