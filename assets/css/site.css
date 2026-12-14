@@ -2,12 +2,12 @@
    Layout, type and motion modelled on the bergberg Framer template. */
 
 :root {
-  --paper: #f5f3ef;
-  --paper-2: #ebe8e2;
-  --ink: #1c1b19;
-  --muted: rgba(28, 27, 25, 0.52);
-  --faint: rgba(28, 27, 25, 0.32);
-  --line: rgba(28, 27, 25, 0.13);
+  --paper: #0e0e0d;
+  --paper-2: #1b1a19;
+  --ink: #ecebe7;
+  --muted: rgba(236, 235, 231, 0.54);
+  --faint: rgba(236, 235, 231, 0.32);
+  --line: rgba(236, 235, 231, 0.12);
   --light: #f5f3ef;
   --pad: 20px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -17,7 +17,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; background: var(--paper); }
 body {
   background: var(--paper);
   color: var(--ink);
@@ -133,7 +133,7 @@ html.menu-open .menu-foot { opacity: 1; }
 .cursor {
   position: fixed; left: 0; top: 0; z-index: 70;
   pointer-events: none;
-  background: #111; color: var(--light);
+  background: var(--ink); color: var(--paper);
   padding: 7px 10px 6px;
   border-radius: 2px;
   transform: translate(-50%, -50%) scale(0.4);
@@ -345,7 +345,7 @@ html.view-list .list { display: block; }
 .next .media { aspect-ratio: 1.1 / 1; margin-bottom: 22px; }
 
 /* lightbox */
-.lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(245, 243, 239, 0.97); display: grid; place-items: center; padding: 60px var(--pad); opacity: 0; pointer-events: none; transition: opacity 0.5s var(--ease); cursor: zoom-out; }
+.lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(14, 14, 13, 0.97); display: grid; place-items: center; padding: 60px var(--pad); opacity: 0; pointer-events: none; transition: opacity 0.5s var(--ease); cursor: zoom-out; }
 .lightbox.on { opacity: 1; pointer-events: auto; }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; transform: scale(0.96); transition: transform 0.7s var(--ease); }
 .lightbox.on img { transform: none; }

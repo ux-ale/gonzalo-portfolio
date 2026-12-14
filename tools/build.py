@@ -143,7 +143,7 @@ def head(title, desc, image, path):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://gonzaloausejo.com{e(image)}">
 <meta property="og:url" content="https://gonzaloausejo.com{e(path)}">
-<meta name="theme-color" content="#f5f3ef">
+<meta name="theme-color" content="#0e0e0d">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

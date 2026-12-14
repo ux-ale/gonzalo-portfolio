@@ -62,7 +62,7 @@ void main(){
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-  const PAPER = [245 / 255, 243 / 255, 239 / 255];
+  const PAPER = [14 / 255, 14 / 255, 13 / 255];  // page background (--paper)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function makeGL(canvas) {
