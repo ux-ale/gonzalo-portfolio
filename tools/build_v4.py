@@ -159,7 +159,7 @@ def home():
       <p>Campaigns, key visuals and retouching for brands that want to be looked at twice.</p>
       <a class="now mono" href="{BASE}/work/{HERO_SLIDES[0][0]}/" data-now><span data-now-n>01 / {len(HERO_SLIDES):02d}</span><span data-now-t>{e(B.BY[HERO_SLIDES[0][0]]['title'])}</span><i><b></b></i></a>
     </div>
-    <h1 class="hero-name" aria-label="{NAME}"><span class="l1"><span>Gonzalo</span></span><span class="l2"><span>Ausejo</span></span></h1>
+    <h1 class="hero-name name" aria-label="{NAME}"><span class="l1"><span>Gonzalo</span></span><span class="l2"><span>Ausejo</span></span></h1>
   </section>
 
   <section class="sec about" id="about">
