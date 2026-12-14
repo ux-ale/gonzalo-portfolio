@@ -15,6 +15,7 @@ import build as B
 NAME = "Gonzalo Ausejo"
 EMAIL, BEHANCE, YEAR = B.EMAIL, B.BEHANCE, B.YEAR
 PORTRAIT = "/assets/img/gonzalo-profile.jpg"
+PORTRAIT_DARK = "/assets/img/gonzalo-profile-dark.jpg"  # used when the home page is switched to dark
 BASE = "/2"
 
 HERO_TAGS = ["Creative direction", "Art direction", "Retouching", "CGI"]
@@ -68,10 +69,16 @@ def switcher(path):
     return B.switcher(path)
 
 
+# light / dark switch for the home page's hero; the choice is remembered on this device
+THEME_JS = "<script>try{if(localStorage.getItem('v2-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>"
+MODE_BTN = '<button class="mode" type="button" data-mode aria-label="Switch to dark mode" title="Light / dark"><i></i></button>'
+
+
 # ---------- chrome ----------
 def head(title, desc, image, path, cls=""):
     links = [("Home", f"{BASE}/"), ("Work", f"{BASE}/works/"), ("About", f"{BASE}/#about"), ("Contact", f"{BASE}/#contact")]
     nav = "".join(f'<a href="{h}">{roll(t)}</a>' for t, h in links)
+    home = "is-home" in cls
     return f"""<!DOCTYPE html>
 <html lang="en" class="{cls}">
 <head>
@@ -89,12 +96,13 @@ def head(title, desc, image, path, cls=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/v2/site.css">
+{THEME_JS if home else ""}
 </head>
 <body>
 <header class="nav">
   <a class="brand" href="{BASE}/">{roll(NAME)}</a>
   {switcher(path)}
-  <nav class="links" aria-label="Main">{nav}</nav>
+  <nav class="links" aria-label="Main">{nav}{MODE_BTN if home else ""}</nav>
 </header>
 """
 
@@ -166,7 +174,10 @@ def home():
 <main>
   <section class="hero">
     <div class="hero-frame">
-      <div class="hero-pic"><img src="{PORTRAIT}" alt="Gonzalo Ausejo" fetchpriority="high"></div>
+      <div class="hero-pic">
+        <img class="ph-light" src="{PORTRAIT}" alt="Gonzalo Ausejo" fetchpriority="high">
+        <img class="ph-dark" src="{PORTRAIT_DARK}" alt="Gonzalo Ausejo">
+      </div>
       <div class="hero-copy">
         <h1 data-blur="hero">Gonzalo<br>Ausejo</h1>
         <p class="hero-sub" data-blur="hero">Creative director and retoucher based in Dubai. Campaigns, key visuals and retouching.</p>

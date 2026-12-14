@@ -47,8 +47,21 @@ a:hover > .roll::after, a:hover .roll::after { transform: translateY(-100%); }
   border-bottom: 1px solid transparent;
 }
 .nav.solid { background: rgba(26, 25, 23, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom-color: var(--line); padding-top: 16px; padding-bottom: 16px; }
-html.on-light .nav { --nav-fg: #141311; --nav-bg: #f3f1ec; }
-.links { display: flex; gap: 28px; justify-self: end; }
+html.on-light:not(.dark) .nav { --nav-fg: #141311; --nav-bg: #f3f1ec; }
+.links { display: flex; align-items: center; gap: 28px; justify-self: end; }
+
+/* light / dark switch: a half-filled circle that turns over */
+.mode { position: relative; width: 20px; height: 20px; padding: 0; border: 1.5px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; overflow: hidden; transition: transform 0.9s var(--ease-io); }
+.mode i { position: absolute; inset: 0; background: currentColor; clip-path: inset(0 0 0 50%); }
+.mode:hover { transform: rotate(-30deg); }
+html.dark .mode { transform: rotate(180deg); }
+html.dark .mode:hover { transform: rotate(150deg); }
+.mode:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* the switch wipes the new look in as a growing circle (where the browser supports view transitions) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+html.vt *, html.vt *::before, html.vt *::after { transition: none !important; }
 .brand { justify-self: start; }
 
 /* the 1 / 2 design switcher */
@@ -62,7 +75,7 @@ html.on-light .nav { --nav-fg: #141311; --nav-bg: #f3f1ec; }
 }
 .opt a:hover { opacity: 1; }
 /* over the photo the other dots get a light fill so they show up on his hair */
-html.on-light .opt a:not(.on) { opacity: 1; background: rgba(243, 241, 236, 0.85); border-color: rgba(20, 19, 17, 0.35); color: #141311; }
+html.on-light:not(.dark) .opt a:not(.on) { opacity: 1; background: rgba(243, 241, 236, 0.85); border-color: rgba(20, 19, 17, 0.35); color: #141311; }
 .opt a.on { opacity: 1; background: var(--nav-fg); color: var(--nav-bg); border-color: var(--nav-fg); }
 
 /* ---------- reveals ---------- */
@@ -79,15 +92,17 @@ html.on-light .opt a:not(.on) { opacity: 1; background: rgba(243, 241, 236, 0.85
 [data-pic] img.ok { opacity: 1; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #f9f9f8; color: #fff; }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #f9f9f8; color: #fff; transition: background-color 1s var(--ease); }
+html.dark .hero { background: #080b0d; }  /* matches the dark portrait's backdrop */
 /* the whole photo, shoulders included, in a frame of its own shape that sits on the bottom edge;
    the name is placed and sized relative to the frame so it stays on his hair at any screen size */
 .hero-frame { position: absolute; left: 50%; bottom: 0; height: 94%; aspect-ratio: 3 / 2; transform: translateX(-50%); container-type: size; }
 .hero-pic { position: absolute; inset: 0;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 6%); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 6%); mask-composite: intersect; }
-.hero-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.08); opacity: 0; transition: transform 2.4s var(--ease), opacity 1.4s var(--ease); will-change: transform; }
-html.ready .hero-pic img { transform: scale(1); opacity: 1; }
+.hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.08); opacity: 0; transition: transform 2.4s var(--ease), opacity 1.2s var(--ease); will-change: transform; }
+html.ready .hero-pic img { transform: scale(1); }
+html.ready:not(.dark) .hero-pic .ph-light, html.ready.dark .hero-pic .ph-dark { opacity: 1; }
 .hero-copy { position: absolute; left: 47%; top: 23%; width: max-content; }  /* white type sitting on his hair */
 .hero h1 { font-size: 10.5cqh; font-weight: 600; line-height: 0.9; letter-spacing: -0.055em; }
 .hero-sub { margin-top: 2.4cqh; max-width: max(230px, 28cqh); font-size: max(13px, 1.55cqh); line-height: 1.45; font-weight: 500; }
@@ -227,6 +242,7 @@ html.ready .hero-tags span:nth-child(4) { transition-delay: 0.24s; }
   .hero-frame { left: 0; right: 0; top: 0; height: auto; aspect-ratio: auto; transform: none; container-type: normal; }
   .hero-pic { inset: auto 0 0 0; height: 68%; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
   .hero-pic img { object-position: 36% 0%; }
+  .hero-pic .ph-dark { object-position: 56% 0%; }
   .hero-copy { left: var(--pad); right: var(--pad); top: 13%; width: auto; mix-blend-mode: difference; }
   .hero h1 { font-size: 17vw; }
   .hero-sub { margin-top: 22px; font-size: 14px; max-width: 300px; }

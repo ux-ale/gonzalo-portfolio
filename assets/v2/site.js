@@ -58,7 +58,7 @@
   /* ---------- nav: dark text over the light hero, solid bar after ---------- */
   const nav = $('.nav');
   const hero = $('.hero');
-  const heroPic = $('.hero-pic img');
+  const heroPic = $('.hero-pic');
   const heroCopy = $('.hero-copy');
   const contactBg = $('.contact-bg img');
   const contact = $('.contact');
@@ -110,6 +110,32 @@
     const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit' });
     const tick = () => clocks.forEach(c => { c.textContent = fmt.format(new Date()) + ' GST'; });
     tick(); setInterval(tick, 15000);
+  }
+
+  /* ---------- light / dark hero, wiped in as a circle growing from the switch ---------- */
+  const modeBtn = $('[data-mode]');
+  if (modeBtn) {
+    const label = () => modeBtn.setAttribute('aria-label', html.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode');
+    label();
+    modeBtn.addEventListener('click', () => {
+      const toDark = !html.classList.contains('dark');
+      const apply = () => {
+        html.classList.toggle('dark', toDark);
+        try { localStorage.setItem('v2-theme', toDark ? 'dark' : 'light'); } catch (err) { /* private mode */ }
+        label();
+      };
+      if (!document.startViewTransition || reduce) return apply();
+      const r = modeBtn.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      html.classList.add('vt');
+      const t = document.startViewTransition(apply);
+      t.ready.then(() => html.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+        { duration: 1100, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', pseudoElement: '::view-transition-new(root)' }
+      )).catch(() => {});
+      t.finished.finally(() => html.classList.remove('vt'));
+    });
   }
 
   /* ---------- back to top ---------- */
