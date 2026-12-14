@@ -8,24 +8,6 @@
   /* start the hero animations once the first frame is ready */
   requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('ready')));
 
-  /* home: 1-5 picker for the name layout; the choice is remembered, and ?name=3 in the link picks one */
-  const pick = $('.nl-pick');
-  if (pick) {
-    const name = $('.hero-name.name');
-    const btns = $$('[data-nl]', pick);
-    const cur = () => (html.className.match(/\bnl-([1-5])\b/) || [0, '1'])[1];
-    const mark = () => btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.nl === cur())));
-    mark();
-    btns.forEach(b => b.addEventListener('click', () => {
-      const n = b.dataset.nl;
-      if (n === cur()) return;
-      html.className = html.className.replace(/\bnl-[1-5]\b/, 'nl-' + n);
-      try { localStorage.setItem('v4-name', n); } catch (e) {}
-      mark();
-      if (!reduce) { name.classList.add('re'); void name.offsetWidth; name.classList.toggle('re', false); }
-    }));
-  }
-
   /* home hero: crossfade through pieces of his work */
   const slides = $$('[data-slides] img');
   const now = $('[data-now]');

@@ -93,32 +93,11 @@ html.ready .hero-tags, html.ready .hero-lead { opacity: 1; transform: none; }
 .hero-name .l2 > span, .page-title .l2 > span { transition-delay: 0.12s; }
 html.ready .hero-name > span > span, html.ready .page-title > span > span { transform: none; }
 
-/* home name: five layouts to choose from (html.nl-1 … nl-5, picked with the 1-5 control).
-   In em: GONZALO is 4.66 wide, AUSEJO 3.79, "GONZ" 2.746. --w is the width between margins. */
-.hero { --w: calc(100vw - 2 * var(--pad)); }
-/* 1 · stacked, AUSEJO starts under the A */
-html.nl-1 .name { font-size: calc(var(--w) / 8.2); }
-html.nl-1 .name .l2 { text-align: left; padding-left: 2.746em; }
-/* 2 · stacked, AUSEJO pushed to the right edge (like the reference) */
-html.nl-2 .name { font-size: calc(var(--w) / 7.3); }
-/* 3 · side by side on one line, margin to margin */
-html.nl-3 .name { font-size: calc(var(--w) / 8.72); }
-html.nl-3 .name > span { display: inline-block; vertical-align: top; }
-html.nl-3 .name .l1 { margin-right: 0.24em; }
-/* 4 · stacked, both lines flush left */
-html.nl-4 .name { font-size: calc(var(--w) / 6.6); }
-html.nl-4 .name .l2 { text-align: left; }
-/* 5 · split: GONZALO up top under the menu, AUSEJO in the bottom right corner */
-html.nl-5 .name { font-size: calc(var(--w) / 6.6); top: 92px; display: flex; flex-direction: column; justify-content: space-between; }
-.hero-name.re > span > span { transform: translateY(105%) !important; transition: none !important; }
-
-/* the layout picker (temporary, for choosing) */
-.nl-pick { position: absolute; left: 50%; top: 88px; z-index: 5; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 14px; border-radius: 99px; background: rgba(13, 13, 12, 0.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--line); text-shadow: none; }
-.nl-pick .mono { color: var(--muted); margin-right: 4px; white-space: nowrap; }
-.nl-pick button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(242, 239, 232, 0.3); background: none; color: var(--fg); font: 600 13px/1 var(--sans); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
-.nl-pick button:hover { border-color: var(--fg); }
-.nl-pick button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-html.nl-5 .nl-pick { top: auto; bottom: 30%; }
+/* home name: GONZALO AUSEJO side by side on one line, margin to margin
+   (in em: GONZALO is 4.66 wide, AUSEJO 3.79, plus a 0.24em gap) */
+.name { font-size: calc((100vw - 2 * var(--pad)) / 8.72); }
+.name > span { display: inline-block; vertical-align: top; }
+.name .l1 { margin-right: 0.24em; }
 
 /* ---------- sections ---------- */
 .sec { padding: 0 var(--pad); margin-top: 150px; }
@@ -233,19 +212,11 @@ html.nl-5 .nl-pick { top: auto; bottom: 30%; }
   .logo { font-size: 19px; }
   .pill { font-size: 14px; padding: 6px 14px; }
   .hero-tags { top: 20%; font-size: 15px; }
-  .hero-lead { top: auto; bottom: calc(3vh + var(--lead-b, 30vw)); left: var(--pad); right: auto; width: 78vw; }
+  .hero-lead { top: auto; bottom: calc(3vh + 16vw); left: var(--pad); right: auto; width: 78vw; }
   .hero-lead p { font-size: 17px; }
   .now { margin-top: 16px; }
   .hero-name { bottom: 3vh; }
-  html.nl-1 .name { font-size: calc(var(--w) / 6.5); }
-  html.nl-2 .name, html.nl-4 .name, html.nl-5 .name { font-size: calc(var(--w) / 4.7); }
-  html.nl-2 .hero, html.nl-4 .hero { --lead-b: 42vw; }
-  html.nl-3 .hero { --lead-b: 16vw; }
-  html.nl-5 .hero { --lead-b: 24vw; }
-  html.nl-5 .name { top: 78px; }
-  html.nl-5 .hero-tags { top: 33%; }
-  .nl-pick { top: auto; bottom: auto; top: 70px; }
-  html.nl-5 .nl-pick { top: auto; bottom: calc(3vh + 24vw + 150px); }
+
   .page-title { font-size: 22vw; }
   .sec { margin-top: 100px; }
   .sec-head > span:nth-child(2) { grid-column: 3 / 8; }
