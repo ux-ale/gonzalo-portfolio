@@ -165,10 +165,12 @@ def home():
                 PORTRAIT, f"{BASE}/", "is-home") + f"""
 <main>
   <section class="hero">
-    <div class="hero-pic"><img src="{PORTRAIT}" alt="Gonzalo Ausejo" fetchpriority="high"></div>
-    <div class="hero-copy">
-      <h1 data-blur="hero">Gonzalo<br>Ausejo</h1>
-      <p class="hero-sub" data-blur="hero">Creative director and retoucher based in Dubai. Campaigns, key visuals and retouching.</p>
+    <div class="hero-frame">
+      <div class="hero-pic"><img src="{PORTRAIT}" alt="Gonzalo Ausejo" fetchpriority="high"></div>
+      <div class="hero-copy">
+        <h1 data-blur="hero">Gonzalo<br>Ausejo</h1>
+        <p class="hero-sub" data-blur="hero">Creative director and retoucher based in Dubai. Campaigns, key visuals and retouching.</p>
+      </div>
     </div>
     <div class="hero-tags">{tags}</div>
   </section>
