@@ -19,7 +19,6 @@ HERO_SLIDES = [("mccafe-rooster", "01.jpg", "62% 50%"), ("mcdonalds-thank-goodne
                ("dont-play-and-drive", "01.jpg", "55% 50%"), ("dreams", "01.jpg", "60% 40%"),
                ("colonels-quest", "01.jpg", "48% 30%")]
 HERO_IMG = f"/assets/work/{HERO_SLIDES[0][0]}/{HERO_SLIDES[0][1]}"
-ABOUT_IMG = "/assets/img/portrait.jpg"
 
 # (slug, image file) for "Selected work", laid out big-left + small-right, then one centred
 FEATURED = [("colonels-quest", "01.jpg"), ("emirates", "02.jpg"), ("dreams", "02.jpg"),
@@ -69,7 +68,8 @@ def head(title, desc, image, path, cls=""):
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap">
+<link rel="preload" href="/assets/fonts/SchibstedGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/v4/site.css">
 </head>
 <body>
@@ -166,7 +166,6 @@ def home():
     {sec_head("01", "About", "Who is behind it")}
     <p class="statement" data-in>I specialize in enhancing and transforming images, turning ordinary shots into extraordinary visual stories.</p>
     <div class="about-grid">
-      <div class="about-pic" data-in><img src="{ABOUT_IMG}" alt="Gonzalo Ausejo" loading="lazy" decoding="async"></div>
       <div class="about-text" data-in>
         <p>I'm Gonzalo Ausejo, a creative director and retoucher based in Dubai. I make campaigns and key visuals for KFC, McDonald's, PlayStation, Emirates and other brands that live on shelves, screens and billboards.</p>
         {btn("See all work", BASE + "/works/", "ghost")}
