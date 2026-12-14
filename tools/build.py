@@ -207,6 +207,7 @@ def home():
         src = f"/assets/work/{slug}/{f}"
         feats.append(f"""
   <section class="feature">
+    <div class="feature-bg" style="background-image:url('{thumb(src)}')"></div>
     <a class="feature-card" href="/work/{slug}/" data-zoom data-cursor="View">{media(src, alt=p['title'])}</a>
     <div class="feature-row"><span class="title">{e(p['title'])}</span><span class="label">{e(yr(p))}</span></div>
   </section>""")
