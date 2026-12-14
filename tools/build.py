@@ -4,7 +4,7 @@
     python3 tools/build.py
 
 Writes index.html, works/index.html and work/<slug>/index.html (option 1),
-then runs build_v2.py and build_v3.py for options 2 and 3 under /2/ and /3/.
+then runs build_v2.py, build_v3.py and build_v4.py for options 2-4 under /2/, /3/, /4/.
 Images are read from assets/work/<slug>/ in file-name order (01.jpg, 02.jpg, ...);
 the first one is the project's cover. Edit the text in projects.py or the
 templates below, then run this again. Pure Python, no dependencies.
@@ -132,7 +132,7 @@ def yr(p):
 
 
 # ---------- shared chrome ----------
-OPTIONS = ["", "/2", "/3"]  # where each design lives; the switcher shows them as 1, 2, 3
+OPTIONS = ["", "/2", "/3", "/4"]  # where each design lives; the switcher shows them as 1, 2, 3, 4
 
 
 def switcher(path):
@@ -429,6 +429,7 @@ if __name__ == "__main__":
 <p class="h-m" style="margin-top:24px"><a href="/">{roll("Back to the homepage →")}</a></p></section></main>
 """ + footer())
     print(f"built {len(ORDER)} projects")
-    import build_v2, build_v3
+    import build_v2, build_v3, build_v4
     build_v2.main()
     build_v3.main()
+    build_v4.main()

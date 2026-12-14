@@ -1,0 +1,61 @@
+/* gonzalo ausejo — option 4 interactions */
+(() => {
+  const html = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* start the hero animations once the first frame is ready */
+  requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('ready')));
+
+  /* images fade in as they arrive */
+  $$('.card-pic img').forEach(im => {
+    const ok = () => im.classList.add('ok');
+    im.complete && im.naturalWidth ? ok() : (im.addEventListener('load', ok, { once: true }), im.addEventListener('error', ok, { once: true }));
+  });
+
+  /* count the numbers up when they come into view */
+  const countUp = el => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '';
+    if (reduce) { el.textContent = end + suf; return; }
+    const t0 = performance.now(), dur = 1600;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3))) + suf;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0' + suf;
+    requestAnimationFrame(step);
+  };
+
+  /* fade sections up as they scroll in */
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    $$('[data-count]', en.target).forEach(countUp);
+    io.unobserve(en.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+  $$('[data-in]').forEach(el => io.observe(el));
+
+  /* nav gets a solid bar once past the hero; the hero photo drifts slower than the page */
+  const nav = $('.nav');
+  const hero = $('.hero');
+  const heroImg = $('.hero-pic img');
+  const onScroll = () => {
+    const y = scrollY;
+    nav.classList.toggle('solid', hero ? y > hero.offsetHeight - 80 : y > 40);
+    if (heroImg && !reduce && y < innerHeight * 1.2) heroImg.style.translate = `0 ${y * 0.28}px`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Dubai time */
+  const clocks = $$('[data-clock]');
+  if (clocks.length) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit' });
+    const set = () => clocks.forEach(c => { c.textContent = fmt.format(new Date()); });
+    set(); setInterval(set, 15000);
+  }
+
+  $$('[data-top]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }));
+})();
