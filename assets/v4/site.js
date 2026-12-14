@@ -8,6 +8,37 @@
   /* start the hero animations once the first frame is ready */
   requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('ready')));
 
+  /* home hero: crossfade through pieces of his work */
+  const slides = $$('[data-slides] img');
+  const now = $('[data-now]');
+  if (slides.length > 1 && now) {
+    const SLIDE = 5000;
+    const bar = $('b', now), num = $('[data-now-n]', now), title = $('[data-now-t]', now);
+    html.style.setProperty('--slide', SLIDE + 'ms');
+    let i = 0;
+    const runBar = () => { bar.classList.toggle('run', false); void bar.offsetWidth; bar.classList.toggle('run', true); };
+    const show = k => {
+      slides[i].classList.toggle('on', false);
+      i = k;
+      const im = slides[i];
+      im.classList.toggle('on', true);
+      now.href = im.dataset.href;
+      num.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+      title.textContent = im.dataset.title;
+      runBar();
+    };
+    slides.slice(1).forEach(im => { im.loading = 'eager'; });
+    if (!reduce) {
+      const next = () => show((i + 1) % slides.length);
+      setTimeout(runBar, 60);
+      let timer = setInterval(next, SLIDE);
+      document.addEventListener('visibilitychange', () => {
+        clearInterval(timer);
+        if (!document.hidden) { runBar(); timer = setInterval(next, SLIDE); }
+      });
+    }
+  }
+
   /* images fade in as they arrive */
   $$('.card-pic img').forEach(im => {
     const ok = () => im.classList.add('ok');
@@ -40,7 +71,7 @@
   /* nav gets a solid bar once past the hero; the hero photo drifts slower than the page */
   const nav = $('.nav');
   const hero = $('.hero');
-  const heroImg = $('.hero-pic img');
+  const heroImg = $('.hero-pic');
   const onScroll = () => {
     const y = scrollY;
     nav.classList.toggle('solid', hero ? y > hero.offsetHeight - 80 : y > 40);

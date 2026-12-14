@@ -14,7 +14,11 @@ import build as B
 NAME = "Gonzalo Ausejo"
 EMAIL, BEHANCE, YEAR = B.EMAIL, B.BEHANCE, B.YEAR
 BASE = "/4"
-HERO_IMG = "/assets/img/gonzalo-profile-dark.jpg"
+# the home hero cycles through these pieces of his work: (slug, image file, focal point)
+HERO_SLIDES = [("mccafe-rooster", "01.jpg", "62% 50%"), ("mcdonalds-thank-goodness", "01.jpg", "50% 50%"),
+               ("dont-play-and-drive", "01.jpg", "55% 50%"), ("dreams", "01.jpg", "60% 40%"),
+               ("colonels-quest", "01.jpg", "48% 30%")]
+HERO_IMG = f"/assets/work/{HERO_SLIDES[0][0]}/{HERO_SLIDES[0][1]}"
 ABOUT_IMG = "/assets/img/portrait.jpg"
 
 # (slug, image file) for "Selected work", laid out big-left + small-right, then one centred
@@ -65,7 +69,7 @@ def head(title, desc, image, path, cls=""):
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=DM+Mono&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/v4/site.css">
 </head>
 <body>
@@ -138,15 +142,23 @@ def home():
     numbers = "".join(f"""
       <div class="stat" data-in><span class="big" data-count="{n}" data-suffix="{suf}">{n}{suf}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>"""
                       for n, suf, t, d in stats)
+    slides = "".join(
+        f'<img src="/assets/work/{s}/{f}" alt="{e(B.BY[s]["title"])}" style="object-position:{pos}" '
+        f'data-href="{BASE}/work/{s}/" data-title="{e(B.BY[s]["title"])}"'
+        f'{" class=on fetchpriority=high" if k == 0 else " loading=lazy"} decoding="async">'
+        for k, (s, f, pos) in enumerate(HERO_SLIDES))
     tags = "".join(f"<span>{t}</span>" for t in ["Creative direction", "Art direction", "Retouching & CGI"])
     return head(f"{NAME} — Creative director & retoucher, Dubai",
                 "Gonzalo Ausejo is a creative director and retoucher based in Dubai. Campaigns, key visuals and retouching for KFC, McDonald's, PlayStation and Emirates.",
                 HERO_IMG, f"{BASE}/", "is-home") + f"""
 <main>
   <section class="hero">
-    <div class="hero-pic"><img src="{HERO_IMG}" alt="Gonzalo Ausejo" fetchpriority="high"></div>
+    <div class="hero-pic slides" data-slides>{slides}</div>
     <div class="hero-tags">{tags}</div>
-    <p class="hero-lead">Campaigns, key visuals and retouching for brands that want to be looked at twice.</p>
+    <div class="hero-lead">
+      <p>Campaigns, key visuals and retouching for brands that want to be looked at twice.</p>
+      <a class="now mono" href="{BASE}/work/{HERO_SLIDES[0][0]}/" data-now><span data-now-n>01 / {len(HERO_SLIDES):02d}</span><span data-now-t>{e(B.BY[HERO_SLIDES[0][0]]['title'])}</span><i><b></b></i></a>
+    </div>
     <h1 class="hero-name" aria-label="{NAME}"><span class="l1"><span>Gonzalo</span></span><span class="l2"><span>Ausejo</span></span></h1>
   </section>
 
