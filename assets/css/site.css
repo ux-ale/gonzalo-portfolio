@@ -358,8 +358,10 @@ html.view-list .list { display: block; }
 /* ---------- small screens ---------- */
 @media (max-width: 900px) {
   :root { --pad: 16px; }
-  .nav { grid-template-columns: 1fr auto; }
-  .nav .clock, .nav .avail { display: none; }
+  .nav { grid-template-columns: 1fr auto auto; column-gap: 18px; }
+  .nav .avail { display: none; }
+  .nav .clock b, .nav .clock [data-clock] { display: none; }
+  .nav .clock .opt { margin-left: 0; }
   .menu { grid-template-columns: 1fr; }
   .menu-media { display: none; }
   .menu-list a { grid-template-columns: 64px 1fr auto; }
@@ -398,3 +400,9 @@ html.view-list .list { display: block; }
 }
 
 .brand { text-transform: none; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; }
+
+/* the 1 / 2 design switcher */
+.opt { display: inline-flex; gap: 5px; margin-left: 18px; vertical-align: middle; }
+.opt a { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; border: 1px solid currentColor; opacity: 0.5; font-size: 10px; font-weight: 600; line-height: 1; letter-spacing: 0; transition: opacity 0.3s var(--ease); }
+.opt a:hover { opacity: 1; }
+.opt a.on { opacity: 1; background: var(--light); color: #000; border-color: var(--light); }

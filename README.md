@@ -7,7 +7,7 @@ Anything pushed to `main` goes live within a minute or two.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page |
+| `index.html` | Home page (option 1) |
 | `works/index.html` | All works (filters, grid / list) |
 | `work/<slug>/index.html` | One page per project |
 | `assets/css/site.css` | All styles |
@@ -15,8 +15,17 @@ Anything pushed to `main` goes live within a minute or two.
 | `assets/js/gl.js` | WebGL image effects (dissolve reveal, hero cross-fade, scroll RGB split) |
 | `assets/work/<slug>/` | Project images; `01.jpg` is the cover unless overridden in `tools/build.py` |
 | `tools/projects.py` | Project text: titles, clients, categories, years, descriptions, videos |
-| `tools/build.py` | Generates every HTML page from `projects.py` and the images |
+| `tools/build.py` | Generates every option 1 page from `projects.py` and the images, then runs `build_v2.py` |
+| `2/…` | Option 2 of the design (home, works, project pages), at gonzaloausejo.com/2/ |
+| `tools/build_v2.py` | Generates the option 2 pages; its home-page choices are at the top |
+| `assets/v2/` | Option 2 styles and scripts |
+| `assets/img/gonzalo-profile.jpg` | Portrait used in option 2's hero |
 | `CNAME` | Custom domain. Don't delete it. |
+
+## Two design options
+
+The site has two designs built from the same projects and images. The small **1 / 2** dots in the
+top bar switch between them and keep you on the same page. Option 1 lives at `/`, option 2 at `/2/`.
 
 ## Editing
 
@@ -25,7 +34,7 @@ The HTML pages are **generated**. To change text, add a project, or change the h
 1. Edit `tools/projects.py` (project content) or the settings/templates at the top of `tools/build.py`
    (hero slides, featured projects, services, clients, menu…).
 2. For a new project, put its images in `assets/work/<slug>/` as `01.jpg`, `02.jpg`, … (max ~2000px, JPEG).
-3. Run `python3 tools/build.py` (plain Python 3, no installs).
+3. Run `python3 tools/build.py` (plain Python 3, no installs). It rebuilds both options.
 4. Commit and push to `main`.
 
 Small fixes to CSS/JS can be made directly in `assets/`.

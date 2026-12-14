@@ -3,7 +3,8 @@
 
     python3 tools/build.py
 
-Writes index.html, works/index.html and work/<slug>/index.html.
+Writes index.html, works/index.html and work/<slug>/index.html (option 1),
+then runs build_v2.py for option 2 under /2/.
 Images are read from assets/work/<slug>/ in file-name order (01.jpg, 02.jpg, ...);
 the first one is the project's cover. Edit the text in projects.py or the
 templates below, then run this again. Pure Python, no dependencies.
@@ -131,6 +132,14 @@ def yr(p):
 
 
 # ---------- shared chrome ----------
+def switcher(path):
+    """The 1 / 2 dots that jump between the two designs; keeps you on the same page."""
+    two = "/2" + (path if path != "/404.html" else "/")
+    return (f'<nav class="opt" aria-label="Design options">'
+            f'<a class="on" href="{e(path)}" aria-current="page" title="Option 1"><span>1</span></a>'
+            f'<a href="{e(two)}" title="Option 2"><span>2</span></a></nav>')
+
+
 def head(title, desc, image, path):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -155,7 +164,7 @@ def head(title, desc, image, path):
 <div class="veil" aria-hidden="true"></div>
 <header class="nav">
   <a class="label brand" href="/">{NAME}®</a>
-  <span class="label clock"><b>Dubai</b><span data-clock></span></span>
+  <span class="label clock"><b>Dubai</b><span data-clock></span>{switcher(path)}</span>
   <span class="label avail"><i class="dot"></i>Available for projects</span>
   <button class="label menu-btn" aria-expanded="false" aria-controls="menu"><span class="t">Menu</span><i class="plus"></i></button>
 </header>
@@ -406,3 +415,5 @@ if __name__ == "__main__":
 <p class="h-m" style="margin-top:24px"><a href="/">{roll("Back to the homepage →")}</a></p></section></main>
 """ + footer())
     print(f"built {len(ORDER)} projects")
+    import build_v2
+    build_v2.main()
