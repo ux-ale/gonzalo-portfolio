@@ -240,7 +240,7 @@ def home():
       <div class="idx"><span class="big">02</span><span class="label">Creative director, Dubai</span></div>
     </div>
     <div class="about-copy">
-      <p class="h-m" data-words>Campaigns for brands people crave. I concept, art direct and retouch — for KFC, McDonald's, PlayStation and Emirates — and take every image all the way to the final pixel.</p>
+      <p class="h-m" data-words>I specialize in enhancing and transforming images,<br>turning ordinary shots into extraordinary visual stories.</p>
       <a class="label link-u" href="#about-me">{roll("More about me →")}</a>
     </div>
   </section>
@@ -263,7 +263,6 @@ def home():
     <div class="bio-copy">
       <span class="label muted">(About)</span>
       <p class="h-m" data-words>I'm Gonzalo Ausejo, a creative director and retoucher based in Dubai.</p>
-      <p class="h-m" data-words>I specialize in enhancing and transforming images, turning ordinary shots into extraordinary visual stories. Before Dubai, I made campaigns in Lima, Peru.</p>
       <div class="rows label" data-up>{rec}</div>
       <a class="label link-u" href="{BEHANCE}" target="_blank" rel="noopener">{roll("Behance ↗")}</a>
     </div>

@@ -223,6 +223,9 @@ html.loaded .fade-in { opacity: 1; transform: none; transition-delay: calc(0.9s 
 
 .strip-wrap { position: relative; z-index: 4; background: var(--paper); overflow: hidden; padding: 14vh 0 18vh; }
 .strip { display: flex; gap: 10px; width: max-content; transform: rotate(-4deg); will-change: transform; }
+.strip { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+html.strip-dragging, html.strip-dragging .strip, html.strip-dragging .strip a { cursor: grabbing; }
+html.strip-dragging .cursor { opacity: 0; }
 .strip a { display: block; width: clamp(220px, 22vw, 330px); flex: none; }
 .strip a:nth-child(odd) { transform: rotate(1.2deg) translateY(10px); }
 .strip a:nth-child(3n) { transform: rotate(-1deg) translateY(-6px); }

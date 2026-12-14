@@ -103,7 +103,43 @@
   const strip = $('.strip');
   if (strip) strip.querySelectorAll('img').forEach(im => { const ok = () => im.classList.add('ok'); im.complete && im.naturalWidth ? ok() : im.addEventListener('load', ok, { once: true }); });
   const stripWrap = $('.strip-wrap');
-  let drift = 0, lastT = performance.now();
+  let lastT = performance.now();
+
+  /* works strip: slow constant drift, stops on hover, drag either way */
+  const STRIP_SPEED = 40;               // px per second, leftwards (as on the reference)
+  let sPos = 0, sVel = -STRIP_SPEED, sHover = false, sDrag = null, sMoved = false;
+  if (strip && stripWrap) {
+    strip.querySelectorAll('img, a').forEach(el => el.setAttribute('draggable', 'false'));
+    strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sHover = true; });
+    strip.addEventListener('pointerleave', () => { sHover = false; });
+    strip.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      sDrag = { x: e.clientX, y: e.clientY, last: e.clientX, t: performance.now(), v: 0, id: e.pointerId, captured: false };
+      sMoved = false;
+    });
+    addEventListener('pointermove', e => {
+      if (!sDrag || e.pointerId !== sDrag.id) return;
+      const dx = e.clientX - sDrag.last, now = performance.now();
+      if (!sMoved && Math.abs(e.clientX - sDrag.x) > 6 && Math.abs(e.clientX - sDrag.x) > Math.abs(e.clientY - sDrag.y)) {
+        sMoved = true; html.classList.add('strip-dragging');
+        try { strip.setPointerCapture(e.pointerId); sDrag.captured = true; } catch (_) {}
+      }
+      if (!sMoved) return;
+      sPos += dx;
+      sDrag.v = 0.8 * (dx / Math.max(1, now - sDrag.t) * 1000) + 0.2 * sDrag.v;
+      sDrag.last = e.clientX; sDrag.t = now;
+    });
+    const endDrag = e => {
+      if (!sDrag || (e.pointerId !== undefined && e.pointerId !== sDrag.id)) return;
+      if (sMoved) sVel = Math.max(-1600, Math.min(1600, sDrag.v));   // fling, then eases back to the drift
+      sDrag = null; html.classList.remove('strip-dragging');
+    };
+    addEventListener('pointerup', endDrag);
+    addEventListener('pointercancel', endDrag);
+    // a drag is not a click
+    strip.addEventListener('click', e => { if (sMoved) { e.preventDefault(); e.stopImmediatePropagation(); sMoved = false; } }, true);
+  }
+
   const onFrame = now => {
     const dt = Math.min(64, now - lastT); lastT = now;
     if (hero && !reduce) {
@@ -116,12 +152,13 @@
     if (strip && stripWrap) {
       const r = stripWrap.getBoundingClientRect();
       if (r.bottom > 0 && r.top < innerHeight) {
-        drift += dt * 0.025;
-        const prog = (innerHeight - r.top) / (innerHeight + r.height);
-        const max = strip.scrollWidth - innerWidth;
-        let x = -(prog * max * 0.75) - drift;
+        if (!sDrag) {
+          const target = (sHover || reduce) ? 0 : -STRIP_SPEED;
+          sVel += (target - sVel) * Math.min(1, dt / (Math.abs(sVel) > STRIP_SPEED * 1.5 ? 320 : 120));
+          sPos += sVel * dt / 1000;
+        }
         const half = strip.scrollWidth / 2;
-        x = ((x % half) - half) % half;
+        const x = -((((-sPos) % half) + half) % half);
         strip.style.transform = `translate3d(${x}px, 0, 0) rotate(-4deg)`;
       }
     }
