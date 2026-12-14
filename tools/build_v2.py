@@ -65,11 +65,7 @@ def year_txt(p):
 
 
 def switcher(path):
-    """The 1 / 2 dots that jump between the two designs; keeps you on the same page."""
-    one = path[len(BASE):] if path.startswith(BASE + "/") else path
-    return (f'<nav class="opt" aria-label="Design options">'
-            f'<a href="{e(one)}" title="Option 1"><span>1</span></a>'
-            f'<a class="on" href="{e(path)}" aria-current="page" title="Option 2"><span>2</span></a></nav>')
+    return B.switcher(path)
 
 
 # ---------- chrome ----------

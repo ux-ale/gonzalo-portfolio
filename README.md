@@ -20,12 +20,17 @@ Anything pushed to `main` goes live within a minute or two.
 | `tools/build_v2.py` | Generates the option 2 pages; its home-page choices are at the top |
 | `assets/v2/` | Option 2 styles and scripts |
 | `assets/img/gonzalo-profile.jpg` | Portrait used in option 2's hero |
+| `3/…` | Option 3 (home with the zoom-out grid, project pages), at gonzaloausejo.com/3/ |
+| `tools/build_v3.py` | Generates the option 3 pages; the grid order is at the top |
+| `assets/v3/` | Option 3 styles and scripts |
+| `assets/img/on-set.jpg` | Film-set photo that option 3 opens on |
 | `CNAME` | Custom domain. Don't delete it. |
 
-## Two design options
+## Three design options
 
-The site has two designs built from the same projects and images. The small **1 / 2** dots in the
-top bar switch between them and keep you on the same page. Option 1 lives at `/`, option 2 at `/2/`.
+The site has three designs built from the same projects and images. The small **1 / 2 / 3** dots in
+the top bar switch between them and keep you on the same page. Option 1 lives at `/`, option 2 at
+`/2/`, option 3 at `/3/`.
 
 ## Editing
 
@@ -34,7 +39,7 @@ The HTML pages are **generated**. To change text, add a project, or change the h
 1. Edit `tools/projects.py` (project content) or the settings/templates at the top of `tools/build.py`
    (hero slides, featured projects, services, clients, menu…).
 2. For a new project, put its images in `assets/work/<slug>/` as `01.jpg`, `02.jpg`, … (max ~2000px, JPEG).
-3. Run `python3 tools/build.py` (plain Python 3, no installs). It rebuilds both options.
+3. Run `python3 tools/build.py` (plain Python 3, no installs). It rebuilds all three options.
 4. Commit and push to `main`.
 
 Small fixes to CSS/JS can be made directly in `assets/`.

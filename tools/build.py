@@ -4,7 +4,7 @@
     python3 tools/build.py
 
 Writes index.html, works/index.html and work/<slug>/index.html (option 1),
-then runs build_v2.py for option 2 under /2/.
+then runs build_v2.py and build_v3.py for options 2 and 3 under /2/ and /3/.
 Images are read from assets/work/<slug>/ in file-name order (01.jpg, 02.jpg, ...);
 the first one is the project's cover. Edit the text in projects.py or the
 templates below, then run this again. Pure Python, no dependencies.
@@ -132,12 +132,26 @@ def yr(p):
 
 
 # ---------- shared chrome ----------
+OPTIONS = ["", "/2", "/3"]  # where each design lives; the switcher shows them as 1, 2, 3
+
+
 def switcher(path):
-    """The 1 / 2 dots that jump between the two designs; keeps you on the same page."""
-    two = "/2" + (path if path != "/404.html" else "/")
-    return (f'<nav class="opt" aria-label="Design options">'
-            f'<a class="on" href="{e(path)}" aria-current="page" title="Option 1"><span>1</span></a>'
-            f'<a href="{e(two)}" title="Option 2"><span>2</span></a></nav>')
+    """The numbered dots in the top bar that jump between the designs.
+    Keeps you on the same page where the other design has it."""
+    cur = next(i for i in range(len(OPTIONS) - 1, -1, -1) if path.startswith(OPTIONS[i] + "/"))
+    rel = path[len(OPTIONS[cur]):]
+    if rel == "/404.html":
+        rel = "/"
+    out = []
+    for i, base in enumerate(OPTIONS):
+        r = rel
+        if base == "/3" and r == "/works/":
+            r = "/#work"  # option 3 shows all the work on its home page
+        if i == cur:
+            out.append(f'<a class="on" href="{e(path)}" aria-current="page" title="Option {i + 1}"><span>{i + 1}</span></a>')
+        else:
+            out.append(f'<a href="{e(base + r)}" title="Option {i + 1}"><span>{i + 1}</span></a>')
+    return f'<nav class="opt" aria-label="Design options">{"".join(out)}</nav>'
 
 
 def head(title, desc, image, path):
@@ -415,5 +429,6 @@ if __name__ == "__main__":
 <p class="h-m" style="margin-top:24px"><a href="/">{roll("Back to the homepage →")}</a></p></section></main>
 """ + footer())
     print(f"built {len(ORDER)} projects")
-    import build_v2
+    import build_v2, build_v3
     build_v2.main()
+    build_v3.main()
