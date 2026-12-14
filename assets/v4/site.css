@@ -91,9 +91,10 @@ html.ready .hero-tags, html.ready .hero-lead { opacity: 1; transform: none; }
 .hero-name > span > span, .page-title > span > span { display: block; transform: translateY(105%); transition: transform 1.3s var(--ease); }
 .hero-name .l2, .page-title .l2 { text-align: right; }
 .hero-name .l2 > span, .page-title .l2 > span { transition-delay: 0.12s; }
-/* home: AUSEJO starts right under the A of GONZALO ("GONZ" is 2.746em wide), and the
-   size is set so AUSEJO's right edge lands on the page margin, like the reference */
-.hero-name.name { font-size: calc((100vw - 2 * var(--pad)) / 6.5); }
+/* home: AUSEJO starts right under the A of GONZALO ("GONZ" is 2.746em wide).
+   Line 2 is 6.5em long, so /8.2 leaves it about a fifth short of the right margin;
+   phones use /6.5 so the name still runs margin to margin there */
+.hero-name.name { font-size: calc((100vw - 2 * var(--pad)) / 8.2); }
 .hero-name.name .l2 { text-align: left; padding-left: 2.746em; }
 html.ready .hero-name > span > span, html.ready .page-title > span > span { transform: none; }
 
@@ -214,6 +215,7 @@ html.ready .hero-name > span > span, html.ready .page-title > span > span { tran
   .hero-lead p { font-size: 17px; }
   .now { margin-top: 16px; }
   .hero-name { bottom: 3vh; }
+  .hero-name.name { font-size: calc((100vw - 2 * var(--pad)) / 6.5); }
   .page-title { font-size: 22vw; }
   .sec { margin-top: 100px; }
   .sec-head > span:nth-child(2) { grid-column: 3 / 8; }
