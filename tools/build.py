@@ -73,11 +73,31 @@ def roll(text):
     return f'<span class="roll"><span data-text="{e(text)}">{e(text)}</span></span>'
 
 
-def media(src, size=None, cls="", ratio=None, alt="", eager=False):
+THUMB_PX = 1100  # long edge of the small copies used in grids, strip, menu
+
+
+def thumb(src):
+    """Small copy of /assets/work/<slug>/NN.jpg at /assets/work/<slug>/t/NN.jpg.
+    Made with macOS `sips` when missing; falls back to the full image elsewhere."""
+    if not src.startswith("/assets/"):
+        return src
+    full = os.path.join(ROOT, src.lstrip("/"))
+    d, name = os.path.split(full)
+    small = os.path.join(d, "t", name)
+    if not os.path.exists(small) or os.path.getmtime(small) < os.path.getmtime(full):
+        os.makedirs(os.path.dirname(small), exist_ok=True)
+        rc = os.system(f'sips -s format jpeg -s formatOptions 68 -Z {THUMB_PX} "{full}" --out "{small}" >/dev/null 2>&1')
+        if rc != 0 or not os.path.exists(small):
+            return src
+    return "/" + os.path.relpath(small, ROOT).replace(os.sep, "/")
+
+
+def media(src, size=None, cls="", ratio=None, alt="", eager=False, reveal=True):
     r = ratio or (f"{size[0]} / {size[1]}" if size else None)
     style = f' style="aspect-ratio:{r}"' if r else ""
     load = "eager" if eager else "lazy"
-    return (f'<div class="media {cls}" data-reveal{style}>'
+    rv = " data-reveal" if reveal else ""
+    return (f'<div class="media {cls}"{rv}{style}>'
             f'<img src="{e(src)}" alt="{e(alt)}" loading="{load}" decoding="async"></div>')
 
 
@@ -140,7 +160,7 @@ def head(title, desc, image, path):
   <button class="label menu-btn" aria-expanded="false" aria-controls="menu"><span class="t">Menu</span><i class="plus"></i></button>
 </header>
 <nav class="menu" id="menu" aria-label="Menu">
-  <div class="menu-media">{''.join(f'<img src="/assets/work/{m}" alt=""{" class=on" if i == 0 else ""} loading="lazy">' for i, m in enumerate(MENU_IMGS))}</div>
+  <div class="menu-media">{''.join(f'<img src="{thumb('/assets/work/' + m)}" alt=""{" class=on" if i == 0 else ""} loading="lazy">' for i, m in enumerate(MENU_IMGS))}</div>
   <div class="menu-panel">
     <ul class="menu-list">
       <li><a href="/"><span class="num">(01)</span><span>Home</span><span class="arr">→</span></a></li>
@@ -187,12 +207,11 @@ def home():
         src = f"/assets/work/{slug}/{f}"
         feats.append(f"""
   <section class="feature">
-    <div class="feature-bg" style="background-image:url('{src}')"></div>
     <a class="feature-card" href="/work/{slug}/" data-zoom data-cursor="View">{media(src, alt=p['title'])}</a>
     <div class="feature-row"><span class="title">{e(p['title'])}</span><span class="label">{e(yr(p))}</span></div>
   </section>""")
     strip_items = "".join(
-        f'<a href="/work/{s}/" data-zoom data-cursor="View">{media(BY[s]["cover"]["src"], alt=BY[s]["title"])}</a>'
+        f'<a href="/work/{s}/" data-zoom data-cursor="View">{media(thumb(BY[s]["cover"]["src"]), alt=BY[s]["title"], reveal=False, eager=True)}</a>'
         for s in STRIP)
     services = "".join(f"""
     <div class="acc-item">
@@ -272,12 +291,12 @@ def works():
         c = p["cover"]
         cols.append(f"""
       <a class="card" href="/work/{p['slug']}/" data-cat="{p['cat']}" data-zoom data-cursor="View">
-        {media(c['src'], ratio=clamp_ratio(c['size']), alt=p['title'])}
+        {media(thumb(c['src']), ratio=clamp_ratio(c['size']), alt=p['title'])}
         <div class="card-meta"><span>{e(p['title'])}</span><span class="yr">{e(yr(p))}</span></div>
         <div class="label">{e(p['client'])}</div>
       </a>""")
         rows.append(f"""
-    <a href="/work/{p['slug']}/" data-cat="{p['cat']}" data-img="{c['src']}"><span class="h-m">{e(p['title'])}</span><span>{e(p['client'])}</span><span>{e(p['cat'])}</span><span>{e(str(p['year'] or '—'))}</span></a>""")
+    <a href="/work/{p['slug']}/" data-cat="{p['cat']}" data-img="{thumb(c['src'])}"><span class="h-m">{e(p['title'])}</span><span>{e(p['client'])}</span><span>{e(p['cat'])}</span><span>{e(str(p['year'] or '—'))}</span></a>""")
     counts = {k: (len(ALL) if k == "all" else sum(p["cat"] == k for p in ALL)) for k, _ in CATS}
     tabs = "".join(f'<button class="label{" on" if k == "all" else ""}" data-filter="{k}">{lbl}<sup>{counts[k]}</sup></button>' for k, lbl in CATS)
     return head(f"Works — {NAME}", "Selected campaigns, retouching and personal projects by Gonzalo Ausejo.",
@@ -363,7 +382,7 @@ def project(p, nxt):
   </section>
   <a class="next" href="/work/{nxt['slug']}/" data-zoom data-cursor="View">
     <div class="next-txt"><span class="label muted">Next project</span><div class="h-xl">{roll(nxt['title'])}</div></div>
-    {media(nxt['cover']['src'], alt=nxt['title'])}
+    {media(thumb(nxt['cover']['src']), alt=nxt['title'])}
   </a>
   <div class="lightbox" aria-hidden="true"><span class="label">Close ×</span><img alt=""></div>
 </main>

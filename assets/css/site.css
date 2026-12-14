@@ -183,6 +183,8 @@ html.loaded .fade-in { opacity: 1; transform: none; transition-delay: calc(0.9s 
 .media[data-reveal] > img { opacity: 0; }
 .media[data-reveal].shown > img { opacity: 1; }
 .media[data-reveal].fallback > img { transition: opacity 1.2s var(--ease); }
+.strip .media > img { opacity: 0; transition: opacity 0.8s var(--ease); }
+.strip .media > img.ok { opacity: 1; }
 
 /* ---------- sections ---------- */
 .section { padding: 0 var(--pad); }
@@ -204,8 +206,9 @@ html.loaded .fade-in { opacity: 1; transform: none; transition-delay: calc(0.9s 
 }
 .feature-bg { position: absolute; inset: -12%; background-size: cover; background-position: center; filter: blur(70px) saturate(1.15); opacity: 0.9; transform: scale(1.1); }
 .feature::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.18); pointer-events: none; }
-.feature-card { position: absolute; z-index: 2; left: 15vw; top: 12vh; width: 34vw; aspect-ratio: 3 / 4; display: block; }
-.feature-card .media { width: 100%; height: 100%; background: rgba(255,255,255,0.08); }
+.feature-card { position: absolute; z-index: 2; inset: 0; display: block; }
+.feature-card .media { width: 100%; height: 100%; background: #1c1b19; }
+.feature-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,0.42), rgba(0,0,0,0) 45%), rgba(0,0,0,0.12); }
 .feature-card .media img { transition: transform 1.4s var(--ease); }
 .feature-card:hover .media img { transform: scale(1.035); }
 .feature-row { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); top: 50%; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
@@ -362,7 +365,6 @@ html.view-list .list { display: block; }
   .hero-meta > :nth-child(n+3) { display: none; }
   .about { grid-template-columns: 1fr; padding: 16vh var(--pad); }
   .about-copy .h-m { margin-bottom: 40px; }
-  .feature-card { left: var(--pad); right: var(--pad); width: auto; top: 13vh; aspect-ratio: 4 / 5; max-height: 62vh; }
   .feature-row { top: auto; bottom: 26px; align-items: flex-end; }
   .feature-row .title { max-width: none; }
   .feature-info { display: none; }

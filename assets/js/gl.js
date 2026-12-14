@@ -134,6 +134,8 @@ void main(){
     const img = box.querySelector('img');
     if (!img) return;
     await loaded(img);
+    // never leave an image hidden if the GL pass stalls (context limits, background tab…)
+    setTimeout(() => { if (!box.classList.contains('shown')) { box.classList.add('fallback', 'shown'); box.querySelector('canvas')?.remove(); } }, 2600);
     if (!canGL() || !img.naturalWidth) { box.classList.add('fallback'); requestAnimationFrame(() => box.classList.add('shown')); return; }
     const canvas = document.createElement('canvas');
     box.appendChild(canvas);

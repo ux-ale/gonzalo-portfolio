@@ -101,6 +101,7 @@
 
   /* ---------- scroll-linked bits ---------- */
   const strip = $('.strip');
+  if (strip) strip.querySelectorAll('img').forEach(im => { const ok = () => im.classList.add('ok'); im.complete && im.naturalWidth ? ok() : im.addEventListener('load', ok, { once: true }); });
   const stripWrap = $('.strip-wrap');
   let drift = 0, lastT = performance.now();
   const onFrame = now => {
