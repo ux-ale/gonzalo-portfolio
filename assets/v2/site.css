@@ -61,6 +61,8 @@ html.on-light .nav { --nav-fg: #141311; --nav-bg: #f3f1ec; }
   transition: opacity 0.3s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 .opt a:hover { opacity: 1; }
+/* over the photo the other dots get a light fill so they show up on his hair */
+html.on-light .opt a:not(.on) { opacity: 1; background: rgba(243, 241, 236, 0.85); border-color: rgba(20, 19, 17, 0.35); color: #141311; }
 .opt a.on { opacity: 1; background: var(--nav-fg); color: var(--nav-bg); border-color: var(--nav-fg); }
 
 /* ---------- reveals ---------- */
@@ -78,11 +80,11 @@ html.on-light .nav { --nav-fg: #141311; --nav-bg: #f3f1ec; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #f3f1ec; color: #fff; }
-.hero-pic { position: absolute; inset: 0; transform: scale(1.5); transform-origin: 42% 8%; }  /* crop in so his head fills the screen, like the reference */
+.hero-pic { position: absolute; inset: 0; transform: scale(1.22); transform-origin: 45% 0%; }  /* crop in so his head fills the screen, like the reference */
 .hero-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform: scale(1.08); opacity: 0; transition: transform 2.4s var(--ease), opacity 1.4s var(--ease); will-change: transform; }
 html.ready .hero-pic img { transform: scale(1); opacity: 1; }
-.hero-copy { position: absolute; left: 41%; top: 25%; width: max-content; }  /* white type sitting on his hair */
-.hero h1 { font-size: clamp(60px, 10vw, 210px); font-weight: 600; line-height: 0.9; letter-spacing: -0.055em; }
+.hero-copy { position: absolute; left: 44%; top: 22%; width: max-content; }  /* white type sitting on his hair */
+.hero h1 { font-size: clamp(60px, 8.4vw, 170px); font-weight: 600; line-height: 0.9; letter-spacing: -0.055em; }
 .hero-sub { margin-top: 22px; max-width: 300px; font-size: 14px; line-height: 1.45; font-weight: 500; }
 .hero-tags { position: absolute; left: var(--pad); right: var(--pad); bottom: 22px; display: grid; grid-template-columns: repeat(4, 1fr); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.01em; mix-blend-mode: difference; }
 .hero-tags span { opacity: 0; transform: translateY(12px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
