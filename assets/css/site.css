@@ -220,8 +220,9 @@ html.loaded .fade-in { opacity: 1; transform: none; transition-delay: calc(0.9s 
 .all-works .arr { font-size: 22px; transition: transform 0.6s var(--ease); }
 .all-works:hover .arr { transform: translateX(8px); }
 
-.strip-wrap { position: relative; z-index: 4; background: var(--paper); overflow: hidden; padding: 14vh 0 18vh; }
-.strip { display: flex; gap: 10px; width: max-content; transform: rotate(-4deg); will-change: transform; }
+.strip-wrap { position: relative; z-index: 4; background: var(--paper); overflow: hidden; padding: 12vh 0; }
+.strip-tilt { transform: rotate(-4deg); transform-origin: 50% 50%; }
+.strip { display: flex; gap: 10px; width: max-content; will-change: transform; }
 .strip { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 html.strip-dragging, html.strip-dragging .strip, html.strip-dragging .strip a { cursor: grabbing; }
 html.strip-dragging .cursor { opacity: 0; }

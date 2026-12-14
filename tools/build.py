@@ -251,7 +251,7 @@ def home():
 
   <a class="all-works" href="/works/"><span class="h-m">See all works<sup>({len(ALL)})</sup></span><span class="arr">→</span></a>
 
-  <div class="strip-wrap"><div class="strip">{strip_items}{strip_items}</div></div>
+  <div class="strip-wrap"><div class="strip-tilt"><div class="strip">{strip_items}{strip_items}</div></div></div>
 
   <section class="services">
     <span class="label muted">(Services)</span>

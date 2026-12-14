@@ -159,7 +159,7 @@
         }
         const half = strip.scrollWidth / 2;
         const x = -((((-sPos) % half) + half) % half);
-        strip.style.transform = `translate3d(${x}px, 0, 0) rotate(-4deg)`;
+        strip.style.transform = `translate3d(${x}px, 0, 0)`;  // tilt lives on .strip-tilt so it stays centred
       }
     }
     requestAnimationFrame(onFrame);
