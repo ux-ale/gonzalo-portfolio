@@ -4,7 +4,7 @@
     python3 tools/build.py
 
 Writes index.html, works/index.html and work/<slug>/index.html (option 1),
-then runs build_v2.py, build_v3.py and build_v4.py for options 2-4 under /2/, /3/, /4/.
+then runs build_v2.py to build_v5.py for options 2-5 under /2/ to /5/.
 Images are read from assets/work/<slug>/ in file-name order (01.jpg, 02.jpg, ...);
 the first one is the project's cover. Edit the text in projects.py or the
 templates below, then run this again. Pure Python, no dependencies.
@@ -132,7 +132,7 @@ def yr(p):
 
 
 # ---------- shared chrome ----------
-OPTIONS = ["", "/2", "/3", "/4"]  # where each design lives; the switcher shows them as 1, 2, 3, 4
+OPTIONS = ["", "/2", "/3", "/4", "/5"]  # where each design lives; the switcher shows them as 1-5
 
 
 def switcher(path):
@@ -147,6 +147,10 @@ def switcher(path):
         r = rel
         if base == "/3" and r == "/works/":
             r = "/#work"  # option 3 shows all the work on its home page
+        if base == "/5" and r == "/works/":
+            r = "/"  # option 5's home page is the grid of all the work
+        if base != "/5" and r in ("/about/", "/contact/"):
+            r = "/"  # only option 5 has separate about and contact pages
         if i == cur:
             out.append(f'<a class="on" href="{e(path)}" aria-current="page" title="Option {i + 1}"><span>{i + 1}</span></a>')
         else:
@@ -429,7 +433,8 @@ if __name__ == "__main__":
 <p class="h-m" style="margin-top:24px"><a href="/">{roll("Back to the homepage →")}</a></p></section></main>
 """ + footer())
     print(f"built {len(ORDER)} projects")
-    import build_v2, build_v3, build_v4
+    import build_v2, build_v3, build_v4, build_v5
     build_v2.main()
     build_v3.main()
     build_v4.main()
+    build_v5.main()

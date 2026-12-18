@@ -149,7 +149,10 @@ a.tile:hover > img { filter: brightness(1) saturate(1); transform: scale(1.04); 
 /* ---------- phones ---------- */
 @media (max-width: 760px) {
   :root { --cols: 3; --pad: 14px; }
-  .nav { grid-template-columns: auto auto 1fr auto; column-gap: 14px; }
+  .nav { grid-template-columns: auto auto 1fr; column-gap: 10px; }  /* the timecode is hidden, so 3 columns */
+  .links { justify-self: end; }
+  .opt { gap: 4px; }
+  .btn { padding: 7px 10px; }
   .tc, .links a:not(.btn) { display: none; }
   .stage .tile.outer { display: none; }
   .m-only { display: block; }

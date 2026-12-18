@@ -1,0 +1,116 @@
+/* gonzalo ausejo — option 5 (style modelled on r0das.com) */
+:root {
+  --bg: #1a1a1a;
+  --tile: #333;
+  --fg: #fff;
+  --text: rgba(255, 255, 255, 0.8);
+  --muted: rgba(255, 255, 255, 0.45);
+  --pad: 46px;
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.33, 0, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font); font-stretch: 118%; font-weight: 300; font-size: 13px; line-height: 2;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+body > main { width: 100%; }
+a { color: inherit; text-decoration: none; }
+img, iframe { display: block; max-width: 100%; }
+b { font-weight: 600; color: var(--fg); }
+.muted { color: var(--muted); }
+::selection { background: var(--fg); color: var(--bg); }
+
+/* ---------- header ---------- */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 64px var(--pad) 56px; color: var(--fg); font-weight: 300; }
+.brand { white-space: nowrap; }
+.top-r { display: flex; align-items: center; gap: 30px; }
+.links { display: flex; gap: 16px; }
+.links a, .brand { transition: opacity 0.2s var(--ease); }
+.links a:hover, .brand:hover { opacity: 0.6; }
+.links a.on { opacity: 0.45; }
+
+/* the 1-5 design switcher */
+.opt { display: flex; gap: 5px; }
+.opt a { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.45); color: rgba(255, 255, 255, 0.7); font-size: 9px; line-height: 1; font-weight: 400; transition: border-color 0.2s, color 0.2s; }
+.opt a:hover { border-color: var(--fg); color: var(--fg); }
+.opt a.on { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+/* ---------- home: square grid, no gaps, title on hover ---------- */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 var(--pad); }
+.tile { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--tile); }
+.tile img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s var(--ease); }
+.tile img.ok { opacity: 1; }
+.tile-t {
+  position: absolute; inset: 0; padding: 60px; background: var(--tile);
+  color: var(--fg); font-size: 16px; font-weight: 500; line-height: 1.3;
+  opacity: 0; transition: opacity 0.3s var(--ease);
+}
+.tile:hover .tile-t, .tile:focus-visible .tile-t { opacity: 0.94; }
+
+/* ---------- project page ---------- */
+.case { padding: 0 var(--pad); }
+.case-text { width: min(506px, 100%); margin: 8px auto 0; }
+.case h1 { color: var(--fg); font-size: 24px; font-weight: 600; line-height: 1.2; margin-bottom: 24px; }
+.case-text p { font-size: 14.4px; line-height: 1.7; color: rgba(255, 255, 255, 0.75); }
+.case-text p + p { margin-top: 1em; }
+.case-text .credit { font-size: 13px; color: var(--muted); }
+.case-text a { text-decoration: underline; text-underline-offset: 3px; }
+.case-media { width: min(1080px, 100%); margin: 64px auto 0; display: grid; gap: 24px; }
+.case-media img { width: 100%; height: auto; }
+.vid iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.next { display: inline-block; margin: 72px 0 0; color: var(--fg); transition: opacity 0.2s; }
+.next:hover { opacity: 0.6; }
+
+/* ---------- about ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 470px) 216px; justify-content: center; gap: 64px; padding: 8px var(--pad) 0; align-items: start; }
+.about-text p { font-size: 13px; line-height: 2; }
+.about-text p + p { margin-top: 1.2em; }
+.about-text a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.about h2 { margin: 52px 0 14px; color: var(--fg); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.about ul { list-style: none; }
+.about li { position: relative; padding-left: 16px; line-height: 2.2; }
+.about li::before { content: ""; position: absolute; left: 0; top: 0.95em; width: 4px; height: 4px; border-radius: 50%; background: var(--text); }
+.about ul.cols { columns: 2; column-gap: 40px; }
+.about-pic { margin-top: 24px; aspect-ratio: 1; overflow: hidden; }
+.about-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 30%; filter: grayscale(1) contrast(1.05); }
+
+/* ---------- contact ---------- */
+.contact { width: min(540px, 100%); margin: 8px auto 0; padding: 0 var(--pad); box-sizing: content-box; }
+.contact p { color: var(--fg); }
+.contact-links { display: flex; gap: 10px; margin: 30px 0; }
+.btn { display: inline-block; padding: 8px 26px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 99px; color: var(--fg); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; transition: background-color 0.2s, color 0.2s; }
+.btn:hover { background: var(--fg); color: var(--bg); }
+.contact .muted { color: var(--muted); }
+
+/* ---------- footer ---------- */
+.foot { display: flex; justify-content: space-between; gap: 20px; margin-top: auto; padding: 90px var(--pad) 40px; color: var(--muted); }
+.foot a:hover { color: var(--fg); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1000px) {
+  .brand span { display: none; }
+}
+@media (max-width: 760px) {
+  :root { --pad: 20px; }
+  .top { flex-wrap: wrap; padding: 28px var(--pad) 28px; row-gap: 14px; }
+  .top-r { display: contents; }
+  .brand { order: 1; }
+  .links { order: 2; }
+  .opt { order: 3; flex-basis: 100%; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .tile-t { padding: 16px; font-size: 13px; }
+  .about { grid-template-columns: 1fr; gap: 40px; }
+  .about-pic { order: -1; width: 60%; margin-top: 0; }
+  .case-media { margin-top: 44px; gap: 14px; }
+}
+/* phones and tablets can't hover: show the title over a soft shade at the bottom of each tile */
+@media (hover: none) {
+  .tile-t { opacity: 1; inset: auto 0 0 0; padding: 40px 14px 12px; font-size: 13px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01s !important; }
+}
